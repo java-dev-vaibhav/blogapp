@@ -40,6 +40,7 @@ public class SecurityConfig {
                         .requestMatchers("/comments/*/update", "/comments/*/delete").authenticated()
                         .requestMatchers("/account/**").authenticated()
                         .requestMatchers("/posts/new", "/posts/*/edit", "/posts/*/delete", "/drafts").hasAnyRole("AUTHOR", "ADMIN")
+                        .requestMatchers("/health").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
